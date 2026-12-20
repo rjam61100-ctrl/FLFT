@@ -9,8 +9,11 @@ Usage:
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
+
+os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "1")
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"

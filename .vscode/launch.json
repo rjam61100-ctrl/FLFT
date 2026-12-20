@@ -1,0 +1,49 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FLFT CLI (Interactive Wizard)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv-rocm/Scripts/python.exe",
+      "env": {
+        "TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL": "1",
+        "FORCE_COLOR": "1"
+      }
+    },
+    {
+      "name": "FLFT Train (deta.jsonl Quick Test)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": [
+        "train",
+        "--model",
+        "Qwen/Qwen3.5-4B-Base",
+        "--dataset",
+        "c:\\Users\\harut\\OneDrive\\Desktop\\総合開発\\deta.jsonl",
+        "--max-samples",
+        "100",
+        "--epochs",
+        "2",
+        "--max-seq-len",
+        "256",
+        "--lr",
+        "5e-4",
+        "--low-vram",
+        "--export",
+        "hf",
+        "--output-dir",
+        "outputs/vscode_run"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv-rocm/Scripts/python.exe",
+      "env": {
+        "TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL": "1",
+        "FORCE_COLOR": "1"
+      }
+    }
+  ]
+}

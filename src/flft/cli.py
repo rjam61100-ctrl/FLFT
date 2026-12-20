@@ -372,17 +372,17 @@ def run_train_command(args: argparse.Namespace) -> int:
     for s in epoch_summaries:
         print(f"  Epoch {s['epoch']} ({s['phase']:<13}): {s['time_sec']:>6.2f}s | {s['tok_per_sec']:>7.1f} tok/s | loss={s['avg_loss']}")
 
-    if args.export in ("hf", "gguf"):
+    if args.export in ("hf", "unquantized", "gguf"):
         hf_out = out_dir / "hf_export"
-        export_hf_package(model_path, out_dir, hf_out)
-        print(f"[Export] HF package written to: {hf_out}")
+        export_hf_package(model_path, out_dir, hf_out, include_base_weights=True)
+        print(f"[Export] Unquantized HF package written to: {hf_out}")
         if args.export == "gguf":
             gguf_out = out_dir / f"model-{args.gguf_quant}.gguf"
             res = export_gguf(hf_out, gguf_out, quant=args.gguf_quant)
             if res["executed"]:
                 print(f"[Export] GGUF generated at: {gguf_out}")
             else:
-                print(f"[Export] llama.cpp converter not on PATH. Commands saved to: {res['commands_file']}")
+                print(f"[Export] llama.cpp converter not found. Commands saved to: {res['commands_file']}")
 
     return 0
 
@@ -396,9 +396,9 @@ def run_export_command(args: argparse.Namespace) -> int:
     base_path = args.base_model or cfg.get("resolved_model_path") or cfg.get("base_model")
     out_dir = Path(args.output_dir)
 
-    hf_out = out_dir if args.format == "hf" else out_dir / "hf_export"
-    export_hf_package(str(base_path), ad_dir, hf_out)
-    print(f"[Export] HF package written to: {hf_out}")
+    hf_out = out_dir if args.format in ("hf", "unquantized") else out_dir / "hf_export"
+    export_hf_package(str(base_path), ad_dir, hf_out, include_base_weights=True)
+    print(f"[Export] Unquantized HF package written to: {hf_out}")
 
     if args.format == "gguf":
         gguf_out = out_dir / f"model-{args.quant}.gguf"
@@ -406,7 +406,7 @@ def run_export_command(args: argparse.Namespace) -> int:
         if res["executed"]:
             print(f"[Export] GGUF generated at: {gguf_out}")
         else:
-            print(f"[Export] llama.cpp converter not on PATH. Commands saved to: {res['commands_file']}")
+            print(f"[Export] llama.cpp converter not found. Commands saved to: {res['commands_file']}")
     return 0
 
 
@@ -433,7 +433,7 @@ def _prompt_path(label: str, must_exist: bool = True) -> str:
 def run_wizard() -> int:
     """Interactive Unsloth-like wizard launched when `flft` is run without subcommand."""
     print("Interactive Fine-Tuning Setup (ドラッグ＆ドロップでパス貼り付け可)\n")
-    model = _prompt_path("ベースモデルのパス (フォルダ or .gguf): ", must_exist=True)
+    model = _prompt_path("ベースモデルのパス (フォルダ / .safetensors / .gguf): ", must_exist=True)
     gguf_base = None
     if model.lower().endswith(".gguf"):
         gguf_base = _prompt_path("GGUF元ベースモデルのフォルダパス: ", must_exist=True)
@@ -444,7 +444,12 @@ def run_wizard() -> int:
     lr = float(input("学習率 [5e-4]: ").strip() or "5e-4")
     low_vram_ans = (input("V1-LowVRAM モードを有効にしますか？ (Y/n) [Y]: ").strip() or "y").lower()
     low_vram = low_vram_ans.startswith("y")
-    export_fmt = (input("エクスポート形式 (none/hf/gguf) [hf]: ").strip() or "hf").lower()
+    export_fmt = (input("エクスポート形式 (none / unquantized / gguf) [unquantized]: ").strip() or "unquantized").lower()
+    if export_fmt == "hf":
+        export_fmt = "unquantized"
+    gguf_quant = "q8_0"
+    if export_fmt == "gguf":
+        gguf_quant = (input("GGUF 量子化形式 (bf16 / f16 / q8_0 / q6_k / q5_k_m / q4_k_m / q4_0) [q8_0]: ").strip() or "q8_0").lower()
     output_dir = (input("出力フォルダパス [outputs/flft_run]: ").strip().strip('"').strip("'")) or "outputs/flft_run"
 
     ns = argparse.Namespace(
@@ -462,7 +467,7 @@ def run_wizard() -> int:
         low_vram=low_vram,
         output_dir=output_dir,
         export=export_fmt,
-        gguf_quant="q8_0",
+        gguf_quant=gguf_quant,
         seed=42,
         device="auto",
     )
@@ -490,16 +495,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_train.add_argument("--cache-quant", default="int8_per_token", choices=["fp32", "fp16", "bf16", "int8_per_token", "fp8_e4m3fn"])
     p_train.add_argument("--low-vram", action="store_true", help="Unload backbone after Epoch 1 capture (E2 VRAM ~1.7GB on 4B)")
     p_train.add_argument("--output-dir", default="outputs/flft_run")
-    p_train.add_argument("--export", choices=["none", "hf", "gguf"], default="none")
-    p_train.add_argument("--gguf-quant", default="q8_0")
+    p_train.add_argument("--export", choices=["none", "hf", "unquantized", "gguf"], default="none")
+    p_train.add_argument("--gguf-quant", default="q8_0", help="GGUF quantization type (e.g. bf16, f16, q8_0, q6_k, q5_k_m, q4_k_m, q4_0)")
     p_train.add_argument("--seed", type=int, default=42)
     p_train.add_argument("--device", default="auto")
 
     p_exp = sub.add_parser("export", help="Export a saved FLFT adapter to HF package or GGUF")
     p_exp.add_argument("--adapter-dir", required=True)
     p_exp.add_argument("--base-model", default=None)
-    p_exp.add_argument("--format", choices=["hf", "gguf"], default="hf")
-    p_exp.add_argument("--quant", default="q8_0")
+    p_exp.add_argument("--format", choices=["hf", "unquantized", "gguf"], default="unquantized")
+    p_exp.add_argument("--quant", default="q8_0", help="GGUF quantization type (e.g. bf16, f16, q8_0, q6_k, q5_k_m, q4_k_m, q4_0)")
     p_exp.add_argument("--output-dir", default="outputs/flft_export")
 
     p_gguf = sub.add_parser("inspect-gguf", help="Inspect GGUF metadata and tensor counts")
