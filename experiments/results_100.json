@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3.5-4B-Base",
+    "device": "cuda",
+    "gpu_name": "AMD Radeon(TM) 8060S Graphics",
+    "torch_version": "2.12.0a0+rocm7.13.0a20260313",
+    "num_train": 100,
+    "num_eval": 20,
+    "max_seq_len": 256,
+    "batch_size": 1,
+    "epochs": 2
+  },
+  "runs": {
+    "baseline": {
+      "method": "LoRA_bf16",
+      "quant_mode": "bfloat16",
+      "num_train": 100,
+      "num_eval": 20,
+      "max_seq_len": 256,
+      "batch_size": 1,
+      "epochs": 2,
+      "epoch_times_sec": [
+        78.479,
+        76.842
+      ],
+      "epoch_losses": [
+        1.2843,
+        0.655
+      ],
+      "total_time_sec": 155.331,
+      "total_tokens": 49106,
+      "tokens_per_sec_e1": 312.9,
+      "tokens_per_sec_e2": 319.5,
+      "trainable_params": 21233664,
+      "total_params": 4226984960,
+      "eval_ppl_before": 3.557,
+      "eval_ppl_after": 3.796,
+      "generation": {
+        "new_tokens": 64,
+        "elapsed_sec": 8.02,
+        "tokens_per_sec": 7.98,
+        "text": "もちろんです、日本の四季の特徴は以下の通りです。\n\n1. 春（3月～5月）：桜が咲くことで有名です。新緑も美しいです。ただし、この時期は花粉症の人には辛いかもしれません。\n\n2. 夏（6月～8月）："
+      },
+      "resources": {
+        "peak_gpu_alloc_mb": 9317.3,
+        "peak_gpu_reserved_mb": 9726.0,
+        "peak_sys_ram_gb": 12.69,
+        "avg_sys_ram_gb": 12.39,
+        "peak_gpu_util_pct": null,
+        "avg_gpu_util_pct": null,
+        "samples": 44
+      },
+      "extra": {}
+    },
+    "flft": {
+      "method": "FLFT_V1",
+      "quant_mode": "bfloat16+cache:int8_per_token",
+      "num_train": 100,
+      "num_eval": 20,
+      "max_seq_len": 256,
+      "batch_size": 1,
+      "epochs": 2,
+      "epoch_times_sec": [
+        19.121,
+        4.138
+      ],
+      "epoch_losses": [
+        1.332,
+        1.2559
+      ],
+      "total_time_sec": 23.29,
+      "total_tokens": 49106,
+      "tokens_per_sec_e1": 1284.1,
+      "tokens_per_sec_e2": 5933.5,
+      "trainable_params": 332800,
+      "total_params": 4206084096,
+      "eval_ppl_before": 3.557,
+      "eval_ppl_after": 3.49,
+      "generation": {
+        "new_tokens": 64,
+        "elapsed_sec": 5.403,
+        "tokens_per_sec": 11.85,
+        "text": "日本の四季は、春、夏、秋、冬と明確に分かれています。\n\n1. 春（3月～5月）：桜が咲き、新緑が美しい季節です。気温が上がり、花見や散歩を楽しむ人が多いです。\n\n2. 夏（6月～8"
+      },
+      "resources": {
+        "peak_gpu_alloc_mb": 8674.7,
+        "peak_gpu_reserved_mb": 9280.0,
+        "peak_sys_ram_gb": 12.46,
+        "avg_sys_ram_gb": 12.23,
+        "peak_gpu_util_pct": null,
+        "avg_gpu_util_pct": null,
+        "samples": 7
+      },
+      "extra": {
+        "cache_size_mb": 63.0,
+        "router_unfreeze_triggers": 15
+      }
+    }
+  },
+  "comparison": {
+    "speedup_total": 6.67,
+    "speedup_epoch2": 18.57,
+    "gpu_mem_ratio_flft_vs_base": 0.931,
+    "ppl_delta_base": 0.239,
+    "ppl_delta_flft": -0.067
+  }
+}

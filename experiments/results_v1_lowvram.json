@@ -1,0 +1,22 @@
+{
+  "method": "FLFT_V1_LowVRAM",
+  "num_train": 100,
+  "max_seq_len": 256,
+  "batch_size": 1,
+  "cache_quant": "int8_per_token",
+  "cache_size_mb": 63.0,
+  "e1_capture_sec": 17.139,
+  "e1_tok_per_sec": 1432.6,
+  "e1_peak_gpu_alloc_mb": 8214.4,
+  "e2_reuse_sec": 4.435,
+  "e2_tok_per_sec": 5536.4,
+  "e2_loss": 1.6448,
+  "e2_peak_gpu_alloc_mb": 1768.1,
+  "e2_peak_gpu_reserved_mb": 1880.0,
+  "e2_peak_sys_ram_gb": 12.32,
+  "e3_reuse_sec": 3.134,
+  "e3_tok_per_sec": 7835.2,
+  "e3_loss": 1.5198,
+  "total_2epoch_sec": 21.574,
+  "vram_reduction_vs_e1_pct": 78.5
+}

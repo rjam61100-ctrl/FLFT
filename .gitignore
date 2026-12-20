@@ -1,0 +1,11 @@
+.venv-rocm/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.flft_cache/
+outputs/
+*.safetensors
+dist/
+build/
+*.egg-info/

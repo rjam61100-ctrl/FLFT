@@ -1,0 +1,30 @@
+{
+  "method": "FLFT_V2C_SwapDistill",
+  "swap_layer_idx": 31,
+  "src_arch": "gqa_gated",
+  "dst_arch": "linear_attention",
+  "spec": {
+    "arch_type": "gqa",
+    "hidden_size": 2560,
+    "num_heads": 16,
+    "num_kv_heads": 4,
+    "head_dim": 256,
+    "rope_theta": 10000.0,
+    "dropout": 0.0,
+    "causal": true,
+    "bias": false
+  },
+  "distill_batches": 40,
+  "distill_time_sec": 10.8,
+  "pass_losses": [
+    132.9098,
+    73.8365,
+    64.1769
+  ],
+  "pass_cosine_sim": [
+    0.0156,
+    0.0135,
+    0.0171
+  ],
+  "peak_gpu_alloc_mb": 8265.7
+}

@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3.5-4B-Base",
+    "device": "cuda",
+    "gpu_name": "AMD Radeon(TM) 8060S Graphics",
+    "torch_version": "2.12.0a0+rocm7.13.0a20260313",
+    "num_train": 2000,
+    "num_eval": 50,
+    "max_seq_len": 256,
+    "batch_size": 1,
+    "epochs": 2
+  },
+  "runs": {
+    "flft": {
+      "method": "FLFT_V1",
+      "quant_mode": "bfloat16+cache:int8_per_token",
+      "num_train": 2000,
+      "num_eval": 50,
+      "max_seq_len": 256,
+      "batch_size": 1,
+      "epochs": 2,
+      "epoch_times_sec": [
+        392.466,
+        79.807
+      ],
+      "epoch_losses": [
+        1.2898,
+        1.2505
+      ],
+      "total_time_sec": 472.67,
+      "total_tokens": 969546,
+      "tokens_per_sec_e1": 1235.2,
+      "tokens_per_sec_e2": 6074.3,
+      "trainable_params": 332800,
+      "total_params": 4206084096,
+      "eval_ppl_before": 3.742,
+      "eval_ppl_after": 3.51,
+      "generation": {
+        "new_tokens": 64,
+        "elapsed_sec": 5.35,
+        "tokens_per_sec": 11.96,
+        "text": "日本の四季は春、夏、秋、冬からなります。\n\n春は3月から5月頃で、桜が咲き、新緑が美しい季節です。\n\n夏は6月から8月頃で、暑く湿った季節で、梅雨や台風が来ます。\n\n秋は9"
+      },
+      "resources": {
+        "peak_gpu_alloc_mb": 8675.9,
+        "peak_gpu_reserved_mb": 9074.0,
+        "peak_sys_ram_gb": 11.55,
+        "avg_sys_ram_gb": 11.27,
+        "peak_gpu_util_pct": 82.7,
+        "avg_gpu_util_pct": 75.6,
+        "samples": 135
+      },
+      "extra": {
+        "cache_size_mb": 1260.02,
+        "router_unfreeze_triggers": 394
+      }
+    }
+  }
+}

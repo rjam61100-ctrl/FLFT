@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flft"
+version = "0.4.0"
+description = "Frozen-Local Fine-Tuning: Epoch-Split Reuse, Dynamic Local Freeze Routing, and Config-Projected Architecture Swap"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.24.0",
+]
+
+[project.scripts]
+flft = "flft.cli:main"
+
+[project.optional-dependencies]
+safetensors = ["safetensors>=0.4.0"]
+hf = ["transformers>=4.40.0", "huggingface_hub>=0.23.0", "safetensors>=0.4.0"]
+dev = ["pytest>=7.4.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
