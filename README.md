@@ -1,19 +1,9 @@
----
-license: mit
-language:
-- ja
-- en
-tags:
-- fine-tuning
-- flft
-- qwen3.5
-- lora-alternative
-- low-vram
-- rocm
-- pytorch
----
-
 # FLFT — Frozen-Local Fine-Tuning (凍結局所式追加学習)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB.svg)](https://www.python.org/)
+[![PyTorch 2.x](https://img.shields.io/badge/PyTorch-2.x-EE4C2C.svg)](https://pytorch.org/)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-functionletere%2FFLFT-FFD21E.svg)](https://huggingface.co/functionletere/FLFT)
 
 **FLFT (Frozen-Local Fine-Tuning)** は、大規模言語モデルの追加学習における逆伝播コストとメモリ負荷を削減し、さらにAttention等の内部モジュールを別アーキテクチャへ換装可能にするための軽量フレームワークです。
 
